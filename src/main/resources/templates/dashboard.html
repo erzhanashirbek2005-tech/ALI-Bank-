@@ -1,0 +1,92 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Панель Администратора - ALI Bank</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-dark bg-dark mb-4 shadow-sm py-3">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="#">
+            <i class="bi bi-shield-lock-fill text-warning me-2"></i> ALI Bank Admin
+        </a>
+        <form class="d-flex m-0" th:action="@{/logout}" method="post">
+            <button class="btn btn-outline-light btn-sm" type="submit">Выйти из панели</button>
+        </form>
+    </div>
+</nav>
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <h2>Сводка по банку</h2>
+            <p class="text-muted">Раздел управления зарегистрированными клиентами и выданными кредитами.</p>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12 mb-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white border-0 pt-4 pb-0">
+                    <h5 class="fw-bold"><i class="bi bi-people-fill text-primary me-2"></i> Список клиентов</h5>
+                </div>
+                <div class="card-body px-0 px-md-3">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                        <tr>
+                            <th># ID</th>
+                            <th>Логин</th>
+                            <th>ФИО</th>
+                            <th>Телефон</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="cust : ${customers}">
+                            <td class="text-muted">[[${cust.id}]]</td>
+                            <td><span class="badge bg-secondary" th:text="${cust.username != null ? cust.username : '---'}"></span></td>
+                            <td class="fw-bold" th:text="${cust.fullName}">Demo</td>
+                            <td th:text="${cust.phone}">+7 (700) 000-00-00</td>
+                        </tr>
+                        <tr th:if="${customers.size() == 0}">
+                            <td colspan="4" class="text-center text-muted py-4">Нет зарегистрированных клиентов</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-12 mb-5">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white border-0 pt-4 pb-0">
+                    <h5 class="fw-bold"><i class="bi bi-cash-stack text-success me-2"></i> Выданные кредиты</h5>
+                </div>
+                <div class="card-body px-0 px-md-3">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                        <tr>
+                            <th># ID Займа</th>
+                            <th>ID Клиента</th>
+                            <th>Сумма (₸)</th>
+                            <th>Дата получения</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="loan : ${loans}">
+                            <td class="text-muted">[[${loan.id}]]</td>
+                            <td><span class="badge bg-primary">Клиент [[${loan.customerId}]]</span></td>
+                            <td class="fw-bold text-success" th:text="${loan.amount} + ' ₸'">0 ₸</td>
+                            <td class="small text-muted" th:text="${loan.issueDate}">Date</td>
+                        </tr>
+                        <tr th:if="${loans.size() == 0}">
+                            <td colspan="4" class="text-center text-muted py-4">На данный момент кредитов не выдано</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

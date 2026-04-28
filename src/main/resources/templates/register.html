@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Регистрация - ALI Bank</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <style>
+        body { background-color: #f4f5f7; font-family: 'Segoe UI', sans-serif; display: flex; align-items: center; min-height: 100vh;}
+        .kaspi-red { color: #f14635; }
+        .bg-kaspi-red { background-color: #f14635; color: white; border-radius: 16px 16px 0 0;}
+        .register-container {
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+            background: white;
+            overflow: hidden;
+        }
+        .form-control { border-radius: 10px; padding: 10px 15px; border: 1px solid #ced4da; background-color: #fcfcfc;}
+        .form-control:focus { border-color: #f14635; box-shadow: 0 0 0 0.2rem rgba(241, 70, 53, 0.25); }
+        .btn-kaspi { background-color: #f14635; color: white; border: none; border-radius: 10px; }
+        .btn-kaspi:hover { background-color: #d13d2f; color: white; }
+    </style>
+</head>
+<body class="py-5">
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="register-container">
+                <div class="bg-kaspi-red p-4 text-center">
+                    <h2 class="mb-0 fw-bold">Анкета клиента</h2>
+                    <p class="text-white-50 mb-0">Откройте мир ALI Bank</p>
+                </div>
+                <div class="p-4">
+                    <div th:if="${error}" class="alert alert-danger rounded-3" th:text="${error}"></div>
+                    <form th:action="@{/register}" method="post">
+                        <div class="mb-3">
+                            <label class="form-label text-muted small fw-bold">Придумайте логин</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-white"><i class="bi bi-person"></i></span>
+                                <input type="text" name="username" class="form-control border-start-0 ps-0" autocomplete="off" required />
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-muted small fw-bold">Придумайте пароль</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-white"><i class="bi bi-lock"></i></span>
+                                <input type="password" name="password" class="form-control border-start-0 ps-0" required />
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-muted small fw-bold">ФИО (Полностью)</label>
+                            <input type="text" name="fullName" class="form-control" required />
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label text-muted small fw-bold">Номер телефона</label>
+                            <input type="text" name="phone" class="form-control" placeholder="+7 (700) 000-00-00" required />
+                        </div>
+                        <button type="submit" class="btn btn-kaspi w-100 py-2 fw-bold mb-3 shadow-sm">Зарегистрироваться</button>
+                        <div class="text-center">
+                            <small class="text-muted">Уже есть аккаунт?</small><br>
+                            <a href="/login" class="text-decoration-none kaspi-red fw-bold">Войти в кабинет</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
